@@ -3,7 +3,8 @@ export default defineNuxtRouteMiddleware(async () => {
   const authStore = useAuthStore()
 
   if (!authStore.initialized) {
-    await authStore.initialize()
+    const headers = import.meta.server ? useRequestHeaders(['cookie']) as Record<string, string> : undefined
+    await authStore.initialize(headers)
   }
 
   if (authStore.isAuthenticated && !authStore.isExpired) {

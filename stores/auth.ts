@@ -21,15 +21,14 @@ export const useAuthStore = defineStore('auth', {
       this.user = user
     },
 
-    async initialize() {
+    async initialize(headers?: Record<string, string>) {
       if (this.initialized) return
       this.initialized = true
-      await this.refreshUser()
+      await this.refreshUser(headers)
     },
 
-    async refreshUser() {
+    async refreshUser(headers?: Record<string, string>) {
       try {
-        const headers = process.server ? useRequestHeaders(['cookie']) : undefined
         const data = await $fetch<AuthUser>('/api/me', { headers })
         this.user = data
       } catch {

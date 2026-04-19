@@ -3,20 +3,14 @@
 </template>
 
 <script setup lang="ts">
-import { useAuthStore } from '~/stores/auth'
+definePageMeta({ middleware: ['auth'] })
+import { onMounted } from 'vue'
 
-definePageMeta({
-  middleware: [
-    async function () {
-      const authStore = useAuthStore()
-      if (!authStore.initialized) {
-        await authStore.initialize()
-      }
-      if (authStore.isAuthenticated) {
-        return navigateTo('/users')
-      }
-      return navigateTo('/auth/login')
-    }
-  ]
-})
+if (process.server) {
+  navigateTo('/users')
+} else {
+  onMounted(() => {
+    navigateTo('/users')
+  })
+}
 </script>
